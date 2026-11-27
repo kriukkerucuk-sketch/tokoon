@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tiffany & Co. - Concept Store by Najwa</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+  body { background: #f6f8fa; color: #222; }
+
+  /* HEADER */
+  header { background: #0b1f4b; color: white; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+  header h1 { font-size: 20px; color: #fbbf24; letter-spacing: 1px; }
+  .cart-btn { background: #f59e0b; color: #0b1f4b; border: none; padding: 10px 16px; border-radius: 20px; font-weight: 800; cursor: pointer; }
+
+  /* HERO */
+  .hero { background: linear-gradient(135deg, #0b1f4b, #1e40af); color: white; text-align: center; padding: 40px 20px; }
+  .hero h2 { font-size: 32px; margin-bottom: 10px; color: #fbbf24; }
+  .hero p { color: #dbeafe; }
+
+  /* FILTER */
+  .filter { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; padding: 20px; }
+  .filter button { padding: 10px 18px; border-radius: 20px; border: 1px solid #0b1f4b; background: white; font-weight: 700; cursor: pointer; }
+  .filter button.active { background: #0b1f4b; color: #fbbf24; }
+
+  /* GRID PRODUK */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; padding: 0 20px 20px; max-width: 1200px; margin: auto; }
+  .card { background: white; border-radius: 18px; overflow: hidden; box-shadow: 0 6px 18px rgba(0,0,0,0.08); position: relative; }
+  .card img { width: 100%; height: 200px; object-fit: cover; display: block; }
+  .bluebox { position: absolute; top: 10px; left: 10px; background: #0b1f4b; color: #fbbf24; font-size: 10px; font-weight: 800; padding: 4px 8px; border-radius: 6px; }
+  .diskon { position: absolute; top: 10px; right: 10px; background: #ef4444; color: white; font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 6px; }
+  .isi { padding: 16px; }
+  .isi h3 { font-size: 16px; margin-bottom: 6px; }
+  .stars { color: #f59e0b; font-size: 13px; margin-bottom: 6px; }
+  .isi p { font-size: 13px; color: #555; margin-bottom: 10px; min-height: 36px; }
+  .badge { display: inline-block; background: #eef2ff; color: #1e40af; font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 6px; margin-bottom: 10px; }
+  .harga { margin-bottom: 12px; }
+  .harga s { color: #999; font-size: 13px; }
+  .harga b { font-size: 18px; color: #0b1f4b; }
+  .btn-beli { width: 100%; background: #0b1f4b; color: white; border: none; padding: 12px; border-radius: 12px; font-weight: 800; cursor: pointer; }
+  .btn-beli:hover { background: #1e40af; }
+
+  /* PROMO */
+  .promo { background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #0b1f4b; text-align: center; padding: 30px 20px; border-radius: 20px; margin: 20px; max-width: 1200px; margin-left: auto; margin-right: auto; }
+  .promo h2 { margin-bottom: 10px; }
+
+  /* SECTION */
+  section { max-width: 1200px; margin: auto; padding: 10px 20px; }
+  .box-putih { background: white; border-radius: 22px; padding: 28px; box-shadow: 0 8px 20px rgba(0,0,0,0.08); margin-bottom: 20px; }
+  .box-putih h2 { margin-bottom: 14px; color: #0b1f4b; }
+  .list-warna { list-style: none; }
+  .list-warna li { padding: 10px 0; border-bottom: 1px solid #eee; font-size: 14px; line-height: 1.6; }
+  .list-warna li:last-child { border-bottom: none; }
+
+  /* FOOTER */
+  footer { background: #0b1f4b; color: white; text-align: center; padding: 30px 20px; margin-top: 30px; }
+  footer h3 { color: #fbbf24; margin-bottom: 8px; }
+  footer p { color: #dbeafe; font-size: 13px; margin: 4px 0; }
+
+  /* CART DRAWER */
+  #cartDrawer { position: fixed; top: 0; right: -100%; width: 90%; max-width: 400px; height: 100%; background: white; box-shadow: -4px 0 20px rgba(0,0,0,0.2); padding: 20px; transition: right 0.3s; z-index: 200; overflow-y: auto; }
+  #cartDrawer.open { right: 0; }
+  .cart-item { display: flex; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee; }
+  .cart-item img { width: 60px; height: 60px; object-fit: cover; border-radius: 10px; }
+  .cart-item button { background: #ef4444; color: white; border: none; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+  .total { font-size: 18px; font-weight: 800; margin: 16px 0; text-align: right; }
+  .checkout { width: 100%; background: #22c55e; color: white; border: none; padding: 14px; border-radius: 14px; font-weight: 800; cursor: pointer; font-size: 15px; }
+
+  @media(max-width: 640px){
+    .hero h2 { font-size: 24px; }
+    .grid { grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 12px 12px; }
+    .card img { height: 150px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>TIFFANY & CO. 💎</h1>
+  <button class="cart-btn" onclick="toggleCart()">🛒 Keranjang (<span id="cartCount">0</span>)</button>
+</header>
+
+<div class="hero">
+  <h2>BLUE BOX COLLECTION</h2>
+  <p>Concept Store by Najwa • Plaza Indonesia, Jakarta</p>
+</div>
+
+<div class="filter">
+  <button class="active" onclick="filterKategori('all', this)">Semua</button>
+  <button onclick="filterKategori('gelang', this)">Gelang</button>
+  <button onclick="filterKategori('kalung', this)">Kalung</button>
+  <button onclick="filterKategori('cincin', this)">Cincin</button>
+  <button onclick="filterKategori('anting', this)">Anting</button>
+</div>
+
+<div class="grid">
+  <!-- GELANG -->
+  <div class="card" data-kategori="gelang">
+    <span class="bluebox">BLUE BOX</span><span class="diskon">BEST SELLER</span>
+    <img src="TiffanyTWireBracelet.jpg" alt="Tiffany T Wire Bracelet">
+    <div class="isi">
+      <h3>Tiffany T Wire Bracelet</h3>
+      <div class="stars">★★★★★ (1.240)</div>
+      <p>Gelang kawat huruf T, emas 18K. Ikonik, simpel, mewah.</p>
+      <span class="badge">GELANG • TIFFANY T</span>
+      <div class="harga"><b>Rp 18.500.000</b></div>
+      <button class="btn-beli" onclick="addCart('Tiffany T Wire Bracelet',18500000,'https://images.unsplash.com/photo-1611085583191-a3b181a88401?w=800')">+ Keranjang</button>
+    </div>
+  </div>
+
+  <div class="card" data-kategori="gelang">
+    <span class="bluebox">BLUE BOX</span>
+    <img src="TiffanyHardWearLinkBracelet.jpg" alt="Tiffany HardWear Link Bracelet">
+    <div class="isi">
+      <h3>Tiffany HardWear Link Bracelet</h3>
+      <div class="stars">★★★★★ (890)</div>
+      <p>Rantai gauge link bold, emas kuning 18K. Buat yang berani tampil beda.</p>
+      <span class="badge">GELANG • HARDWEAR</span>
+      <div class="harga"><b>Rp 32.000.000</b></div>
+      <button class="btn-beli" onclick="addCart('Tiffany HardWear Link Bracelet',32000000,'https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?w=800')">+ Keranjang</button>
+    </div>
+  </div>
+
+  <div class="card" data-kategori="gelang">
+    <span class="bluebox">BLUE BOX</span><span class="diskon">-15%</span>
+    <img src="ReturntoTiffanyBeadBracelet.jpg" alt="Return to Tiffany Bead Bracelet">
+    <div class="isi">
+      <h3>Return to Tiffany Bead Bracelet</h3>
+      <div class="stars">★★★★☆ (2.100)</div>
+      <p>Gelang manik + tag hati biru legendaris. Hadiah paling aman!</p>
+      <span class="badge">GELANG • RETURN TO TIFFANY</span>
+      <div class="harga"><s>Rp 7.500.000</s> <b>Rp 6.375.000</b></div>
+      <button class="btn-beli" onclick="addCart('Return to Tiffany Bead Bracelet',6375000,'https://images.unsplash.com/photo-1596944924616-7b38e7cfac36?w=800')">+ Keranjang</button>
+    </div>
+  </div>
+
+  <!-- KALUNG -->
+  <div class="card" data-kategori="kalung">
+    <span class="bluebox">BLUE BOX</span><span class="diskon">ICONIC</span>
+    <img src="ElsaPerettiOpen HeartPendant.jpg" alt="Elsa Peretti Open Heart Pendant">
+    <div class="isi">
+      <h3>Elsa Peretti Open Heart Pendant</h3>
+      <div class="stars">★★★★★ (3.500)</div>
+      <p>Kalung hati terbuka karya Elsa Peretti. Simbol cinta paling terkenal di dunia.</p>
+      <span class="badge">KALUNG • ELSA PERETTI</span>
+      <div class="harga"><b>Rp 5.900.000</b></div>
+      <button class="btn-beli" onclick="addCart('Elsa Peretti Open Heart Pendant',5900000,'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=800')">+ Keranjang</button>
+    </div>
+  </div>
+
+  <div class="card" data-kategori="kalung">
+    <span class="bluebox">BLUE BOX</span>
+    <img src="TiffanyTSmilePendant.jpg" alt="Tiffany T Smile Pendant">
+    <div class="isi">
+      <h3>Tiffany T Smile Pendant</h3>
+      <div class="stars">★★★★★ (980)</div>
+      <p>Kalung senyum T, berlian 0.12 carat. Manis &amp; elegan.</p>
+      <span class="badge">KALUNG • TIFFANY T</span>
+      <div class="harga"><b>Rp 22.000.000</b></div>
+      <button class="btn-beli" onclick="addCart('Tiffany T Smile Pendant',22000000,'https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=800')">+ Keranjang</button>
+    </div>
+  </div>
+
+  <div class="card" data-kategori="kalung">
+    <span class="bluebox">BLUE BOX</span>
+    <img src="ReturntoTiffanyHeartTagNecklace.jpg" alt="Return to Tiffany Heart Tag Necklace">
+    <div class="isi">
+      <h3>Return to Tiffany Heart Tag Necklace</h3>
+      <div class="stars">★★★★☆ (1.800)</div>
+      <p>Tag hati biru enamel + rantai perak 925. Klasik sejak 1969.</p>
+      <span class="badge">KALUNG • RETURN TO TIFFANY</span>
+      <div class="harga"><b>Rp 6.200.000</b></div>
+      <button class="btn-beli" onclick="addCart('Return to Tiffany Heart Tag Necklace',6200000,'https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=800')">+ Keranjang</button>
+    </div>
+  </div>
+
+  <!-- CINCIN -->
+  <div class="card" data-kategori="cincin">
+    <span class="bluebox">BLUE BOX</span><span class="diskon">ENGAGEMENT</span>
+    <img src="TiffanySettingEngagementRing.jpg" alt="Tiffany Setting Engagement Ring">
+    <div class="isi">
+      <h3>Tiffany Setting Engagement Ring</h3>
+      <div class="stars">★★★★★ (4.200)</div>
+      <p>Cincin tunangan 6 cakar legendaris sejak 1886. Standar dunia!</p>
+      <span class="badge">CINCIN • TIFFANY SETTING</span>
+      <div class="harga"><b>Rp 85.000.000</b></div>
+      <button class="btn-beli" onclick="addCart('Tiffany Setting Engagement Ring',85000000,'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=800')">+ Keranjang</button>
+    </div>
+  </div>
+
+  <div class="card" data-kategori="cincin">
+    <span class="bluebox">BLUE BOX</span>
+    <img src="TiffanyTRingGold.jpg" alt="Tiffany T Ring Gold">
+    <div class="isi">
+      <h3>Tiffany T Ring - Gold</h3>
+      <div class="stars">★★★★★ (760)</div>
+      <p>Cincin T emas 18K, tebal &amp; statement. Dipakai artis Hollywood.</p>
+      <span class="badge">CINCIN • TIFFANY T</span>
+      <div class="harga"><b>Rp 15.800.000</b></div>
+      <button class="btn-beli" onclick="addCart('Tiffany T Ring Gold',15800000,'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=800')">+ Keranjang</button>
+    </div>
+  </div>
+
+  <div class="card" data-kategori="cincin">
+    <span class="bluebox">BLUE BOX</span>
+    <img src="ElsaPerettiBeanRing.jpg" alt="Elsa Peretti Bean Ring">
+    <div class="isi">
+      <h3>Elsa Peretti Bean Ring</h3>
+      <div class="stars">★★★★☆ (540)</div>
+      <p>Cincin bentuk biji kacang, simbol awal kehidupan. Unik banget.</p>
+      <span class="badge">CINCIN • ELSA PERETTI</span>
+      <div class="harga"><b>Rp 4.500.000</b></div>
+      <button class="btn-beli" onclick="addCart('Elsa Peretti Bean Ring',4500000,'https://images.unsplash.com/photo-1620656798579-1984d9e87df7?w=800')">+ Keranjang</button>
+    </div>
+  </div>
+
+  <!-- ANTING -->
+  <div class="card" data-kategori="anting">
+    <span class="bluebox">BLUE BOX</span>
+    <img src="ElsaPerettiOpenHeartEarrings.jpg" alt="Elsa Peretti Open Heart Earrings">
+    <div class="isi">
+      <h3>Elsa Peretti Open Heart Earrings</h3>
+      <div class="stars">★★★★★ (1.100)</div>
+      <p>Anting hati terbuka, pasangan kalung Open Heart. Wajib punya sepasang.</p>
+      <span class="badge">ANTING • ELSA PERETTI</span>
+      <div class="harga"><b>Rp 5.200.000</b></div>
+      <button class="btn-beli" onclick="addCart('Elsa Peretti Open Heart Earrings',5200000,'https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=800')">+ Keranjang</button>
+    </div>
+  </div>
+
+  <div class="card" data-kategori="anting">
+    <span class="bluebox">BLUE BOX</span><span class="diskon">NEW</span>
+    <img src="TiffanyHardWearLinkEarrings.jpg" alt="Tiffany HardWear Link Earrings">
+    <div class="isi">
+      <h3>Tiffany HardWear Link Earrings</h3>
+      <div class="stars">★★★★☆ (430)</div>
+      <p>Anting link rantai emas, edgy tapi tetap elegan.</p>
+      <span class="badge">ANTING • HARDWEAR</span>
+      <div class="harga"><b>Rp 19.500.000</b></div>
+      <button class="btn-beli" onclick="addCart('Tiffany HardWear Link Earrings',19500000,'https://images.unsplash.com/photo-1610694955371-d4a3e0ce4b52?w=800')">+ Keranjang</button>
+    </div>
+  </div>
+
+  <div class="card" data-kategori="anting">
+    <span class="bluebox">BLUE BOX</span>
+    <img src="TiffanyVictoriaDiamondEarrings.jpg" alt="Tiffany Victoria Diamond Earrings">
+    <div class="isi">
+      <h3>Tiffany Victoria Diamond Earrings</h3>
+      <div class="stars">★★★★★ (670)</div>
+      <p>Anting cluster berlian Victoria, kilau kayak bintang.</p>
+      <span class="badge">ANTING • VICTORIA</span>
+      <div class="harga"><b>Rp 45.000.000</b></div>
+      <button class="btn-beli" onclick="addCart('Tiffany Victoria Diamond Earrings',45000000,'https://images.unsplash.com/photo-1630019852942-f89202989a59?w=800')">+ Keranjang</button>
+    </div>
+  </div>
+</div>
+
+<section id="promo">
+  <div class="promo">
+    <h2>🎉 PROMO BLUE BOX! 🎉</h2>
+    <p>Gratis engraving nama + Gratis pengiriman + Blue Box + Sertifikat Resmi</p>
+    <p style="font-size:28px;font-weight:900;margin-top:10px">Kode: TIFFANYNAJWA</p>
+    <p>Diskon 10% untuk koleksi Return to Tiffany!</p>
+  </div>
+</section>
+
+<section id="tentang">
+  <div class="box-putih">
+    <h2>Kenapa Tiffany &amp; Co.?</h2>
+    <ul class="list-warna">
+      <li><b>Sejak 1837:</b> Berdiri di New York, sudah 189 tahun! Dijuluki Jeweler of Kings.</li>
+      <li><b>Kotak Biru:</b> Warna Tiffany Blue sudah dipatenkan, tidak boleh ditiru brand lain.</li>
+      <li><b>Cincin Tunangan No.1:</b> Tiffany Setting 1886 jadi standar cincin tunangan sedunia.</li>
+      <li><b>Berlian Asli:</b> Setiap berlian dicek 4C - Cut, Color, Clarity, Carat + sertifikat GIA.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="cara">
+  <div class="box-putih">
+    <h2>💡 Cara Beli</h2>
+    <ul class="list-warna">
+      <li><b>Pilih produk:</b> Klik + Keranjang di produk Tiffany yang kamu suka</li>
+      <li><b>Checkout:</b> Buka keranjang, klik Checkout, isi nama &amp; alamat</li>
+      <li><b>Bayar:</b> Transfer, QRIS, atau COD Blue Box</li>
+      <li><b>Dikirim:</b> 1x24 jam, garansi resmi Tiffany &amp; Co.!</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <h3>TIFFANY &amp; CO. 💎</h3>
+  <p>Concept Store by Najwa • Plaza Indonesia, Jakarta | IG: @tiffanyandco</p>
+  <p>Ini website konsep untuk tugas sekolah • 2026</p>
+</footer>
+
+<div id="cartDrawer">
+  <h2 style="text-align:left; margin-bottom:14px;">Keranjang Kamu 🛒</h2>
+  <div id="cartItems"><p style="color:#888">Keranjang masih kosong...</p></div>
+  <div class="total">Total: Rp <span id="cartTotal">0</span></div>
+  <button class="checkout" onclick="checkout()">✔ CHECKOUT VIA WA</button>
+  <button onclick="toggleCart()" style="width:100%;margin-top:10px;padding:12px;border-radius:20px;border:none;background:#eee;font-weight:800;cursor:pointer">Tutup</button>
+</div>
+</script>
+</body>
+</html>
